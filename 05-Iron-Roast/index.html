@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iron Roast — Strong Coffee. Strong Character.</title>
+  <meta name="description" content="Raw coffee, raw character. Experience dark fire roasts, stout-infused batters, and a heavy metal atmosphere designed for builder minds.">
+  
+  <!-- SEO Open Graph -->
+  <meta property="og:title" content="Iron Roast — Strong Coffee. Strong Character.">
+  <meta property="og:description" content="Raw coffee, raw character. Experience dark fire roasts, stout-infused batters, and a heavy metal atmosphere.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto Mono', 'monospace'],
+            serif: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            iron: {
+              concrete: '#E2E8F0',
+              coal: '#15171A',
+              steel: '#2A2E33',
+              rust: '#D46A37', /* Rust Orange */
+              rustDark: '#AA5228',
+              silver: '#8E98A2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Iron Roast",
+      "image": "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80",
+      "telephone": "+1 312 555 0144",
+      "url": "https://ironroast.example.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "300 N La Salle St",
+        "addressLocality": "Chicago",
+        "postalCode": "60654",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "06:00",
+        "closes": "20:00"
+      }
+    }
+  </script>
+</head>
+<body class="bg-iron-coal text-iron-concrete dark:bg-iron-concrete dark:text-iron-coal antialiased transition-colors duration-300 font-sans">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-iron-rust z-50 transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed inset-0 bg-iron-coal dark:bg-iron-concrete z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-12 h-12 border-4 border-iron-rust/20 border-t-iron-rust rounded-none animate-spin mb-4"></div>
+    <span class="font-serif text-2xl font-bold tracking-widest text-iron-rust uppercase">IRON ROAST</span>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="fixed bottom-6 right-6 left-6 md:left-auto md:w-96 bg-iron-steel dark:bg-white border-2 border-black p-6 rounded shadow-xl z-40 transform translate-y-20 opacity-0 transition-all duration-500 flex flex-col gap-4">
+    <p class="text-xs leading-relaxed text-iron-silver dark:text-iron-coal/80">COOKIES DETECTED. REQUIRED FOR SYSTEM OPTIMIZATION. CHOOSE OPTION TO PROCEED.</p>
+    <div class="flex gap-3 justify-end text-xs font-semibold uppercase tracking-wider">
+      <button id="declineCookies" class="px-4 py-2 hover:text-iron-rust transition">[DECLINE]</button>
+      <button id="acceptCookies" class="px-5 py-2 bg-iron-rust text-white hover:bg-iron-rustDark transition rounded-none">[ACCEPT]</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="mainHeader" class="fixed top-0 w-full z-40 border-b border-white/10 dark:border-black/10 transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <svg class="w-8 h-8 text-iron-rust transition-transform duration-300 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77z" />
+        </svg>
+        <span class="font-serif text-xl tracking-wider font-bold">IRON ROAST</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-iron-silver dark:text-iron-coal/80">
+        <a href="#about" class="hover:text-iron-rust transition">// STORY</a>
+        <a href="#menu" class="hover:text-iron-rust transition">// MENU</a>
+        <a href="#quiz" class="hover:text-iron-rust transition">// ROAST QUIZ</a>
+        <a href="#events" class="hover:text-iron-rust transition">// CALENDAR</a>
+        <a href="#blog" class="hover:text-iron-rust transition">// JOURNAL</a>
+        <a href="#reservation" class="hover:text-iron-rust transition">// BOOKING</a>
+        <a href="#contact" class="hover:text-iron-rust transition">// CONCIERGE</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="hidden lg:flex items-center gap-6">
+        <!-- Favorites Counter Indicator -->
+        <button id="viewFavoritesBtn" class="relative p-2 hover:text-iron-rust transition" title="Favorites">
+          <i data-lucide="check-square" class="w-5 h-5"></i>
+          <span id="favCount" class="absolute -top-1 -right-1 bg-iron-rust text-white text-[9px] w-4 h-4 rounded flex items-center justify-center font-bold scale-0 transition-transform">0</span>
+        </button>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2 hover:text-iron-rust transition" title="Toggle Theme">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+
+        <a href="#reservation" class="px-5 py-2.5 border-2 border-iron-rust text-iron-rust hover:bg-iron-rust hover:text-white text-xs font-semibold uppercase tracking-wider transition rounded-none">Reserve Station</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-4 lg:hidden">
+        <button id="mobileFavBtn" class="relative p-2 text-iron-rust" title="Favorites">
+          <i data-lucide="check-square" class="w-5 h-5"></i>
+          <span id="mobileFavCount" class="absolute -top-1 -right-1 bg-iron-rust text-white text-[9px] w-4 h-4 rounded flex items-center justify-center font-bold scale-0">0</span>
+        </button>
+        <button id="mobileThemeToggle" class="p-2 text-iron-rust">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+        <button id="menuOpenBtn" class="p-2 text-iron-rust">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 bg-iron-coal dark:bg-iron-concrete z-50 flex flex-col justify-between p-8 transform translate-x-full transition-transform duration-500 ease-out">
+    <div class="flex justify-between items-center">
+      <span class="font-serif text-lg tracking-widest">IRON ROAST</span>
+      <button id="menuCloseBtn" class="p-2"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    
+    <nav class="flex flex-col gap-6 text-xl text-left my-auto">
+      <a href="#about" class="mobile-link hover:text-iron-rust transition">// STORY</a>
+      <a href="#menu" class="mobile-link hover:text-iron-rust transition">// MENU</a>
+      <a href="#quiz" class="mobile-link hover:text-iron-rust transition">// ROAST QUIZ</a>
+      <a href="#events" class="mobile-link hover:text-iron-rust transition">// CALENDAR</a>
+      <a href="#blog" class="mobile-link hover:text-iron-rust transition">// JOURNAL</a>
+      <a href="#reservation" class="mobile-link hover:text-iron-rust transition">// BOOKING</a>
+      <a href="#contact" class="mobile-link hover:text-iron-rust transition">// CONCIERGE</a>
+      <a href="#careers" class="mobile-link hover:text-iron-rust transition text-base font-sans uppercase tracking-widest">// JOIN TEAM</a>
+    </nav>
+
+    <div class="flex flex-col gap-4">
+      <a href="#reservation" class="w-full text-center py-4 bg-iron-rust text-white text-xs font-semibold uppercase tracking-wider hover:bg-iron-rustDark transition">Reserve Station</a>
+      <p class="text-xs text-center text-iron-silver">300 N La Salle St, Chicago • +1 312 555 0144</p>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer Modal -->
+  <div id="favModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex justify-end">
+    <div class="w-full max-w-md bg-iron-steel dark:bg-iron-concrete p-8 h-full shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between border-l-4 border-black">
+      <div>
+        <div class="flex justify-between items-center border-b-2 border-black pb-4 mb-6">
+          <h3 class="font-serif text-xl font-bold uppercase text-iron-rust">STATION SAVES</h3>
+          <button id="closeFavBtn" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="favItemsList" class="flex flex-col gap-4 overflow-y-auto max-h-[60vh]">
+          <p class="text-iron-silver dark:text-iron-coal/60 text-xs italic">Select fuel items from our menu card to build your session.</p>
+        </div>
+      </div>
+      <div class="border-t-2 border-black pt-6">
+        <a href="#reservation" id="favReserveBtn" class="block w-full text-center py-3 bg-iron-rust hover:bg-iron-rustDark text-white text-xs font-semibold uppercase tracking-wider transition rounded-none">Confirm Booking</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Happy Hour Sticky Banner -->
+  <div class="bg-iron-steel/65 py-3 text-center text-xs tracking-wider border-b-2 border-black text-iron-rust font-semibold">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <span class="mx-auto flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4"></i> [DAILY SPECIAL: 14:00 - 16:00] 20% OFF COLD NITRO DRAUGHTS & RUST BURGERS.</span>
+      <button onclick="this.parentElement.parentElement.remove()" class="p-1 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen relative flex items-center pt-24 overflow-hidden">
+    <div class="absolute right-0 top-0 w-full lg:w-1/2 h-full bg-iron-steel/20 -z-10 transition-colors"></div>
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Hero Text -->
+      <div class="lg:col-span-7 flex flex-col items-start hero-text-reveal">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust mb-4 block">// SYSTEM INITIALIZED //</span>
+        <h1 class="font-serif text-5xl md:text-7xl font-extrabold leading-none mb-6 uppercase tracking-wider">
+          Strong Coffee.<br><span class="text-iron-rust">Strong Character.</span>
+        </h1>
+        <p class="text-iron-silver dark:text-iron-coal/80 max-w-md leading-relaxed mb-8 text-xs md:text-sm">
+          No filters. No soft options. Iron Roast serves high-pressure espresso pulls, wood-roasted bold single-origins, and stout-infused burgers. Built for those who build things.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#menu" class="px-8 py-4 bg-iron-rust text-white hover:bg-iron-rustDark transition text-xs font-bold uppercase tracking-wider rounded-none shadow-md">[EXPLORE FUEL]</a>
+          <a href="#quiz" class="px-8 py-4 border-2 border-iron-rust hover:bg-iron-rust hover:text-white text-iron-rust transition text-xs font-bold uppercase tracking-wider rounded-none">[ROAST MATCHMAKER]</a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="lg:col-span-5 relative flex justify-center">
+        <!-- Heavy industrial border box -->
+        <div class="relative w-full max-w-sm aspect-[4/5] bg-iron-steel p-4 border-4 border-black dark:bg-white shadow-2xl rounded-none transform rotate-1 hover:rotate-0 transition duration-500">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80" alt="Iron Roast Espresso Machine" class="w-full h-full object-cover rounded-none filter grayscale contrast-125">
+          
+          <div class="absolute -top-4 -right-4 bg-iron-rust text-white text-[9px] uppercase tracking-widest px-3 py-1 font-bold border-2 border-black">ROAST_SYSTEM_v4.0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section id="about" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Collage of images -->
+      <div class="lg:col-span-6 grid grid-cols-12 gap-4">
+        <div class="col-span-8 aspect-[4/5] overflow-hidden bg-iron-steel rounded-none border-2 border-black p-1">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Industrial Roasting Facility" class="w-full h-full object-cover filter grayscale contrast-125" loading="lazy">
+        </div>
+        <div class="col-span-4 flex flex-col gap-4 justify-end">
+          <div class="aspect-square overflow-hidden bg-iron-steel rounded-none border-2 border-black p-1">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80" alt="Pulling a shot" class="w-full h-full object-cover filter grayscale" loading="lazy">
+          </div>
+          <div class="aspect-[3/4] overflow-hidden bg-iron-steel rounded-none border-2 border-black p-1">
+            <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=400&q=80" alt="Iron welding tools" class="w-full h-full object-cover filter grayscale" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Story details -->
+      <div class="lg:col-span-6 flex flex-col items-start justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust mb-4">// MISSION SPECS</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-extrabold mb-6 uppercase tracking-wider">THE COAL MINDS</h2>
+        <p class="text-iron-silver dark:text-iron-coal/80 leading-relaxed mb-6 text-xs">
+          Chicago was built on steel and coal. Iron Roast honours that work ethic. We recovered an abandoned metal works machine shop on La Salle St, transforming it into a high-octane roastery.
+        </p>
+        <p class="text-iron-silver dark:text-iron-coal/80 leading-relaxed mb-8 text-xs">
+          We profile our roasts to yield deep, smoke-infused wood notes. We roast in customized cast-iron drums to hold maximum temperature consistency across large batches.
+        </p>
+        
+        <!-- Chef Profile Spot -->
+        <div class="flex items-center gap-4 mt-4 border-t border-black pt-6 w-full">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=120&q=80" alt="Roast Operator Marcus" class="w-14 h-14 rounded-none object-cover filter grayscale border-2 border-black">
+          <div>
+            <h4 class="font-serif font-bold text-base uppercase text-iron-rust">Marcus Vance</h4>
+            <p class="text-xs text-iron-silver uppercase tracking-wider">Head Roast Operator & Builder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Counters -->
+  <section class="bg-black dark:bg-iron-concrete border-y-2 border-black py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-iron-rust" id="stat-cups" data-target="32600">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-iron-silver mt-2">NITROS DELIVERED</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-iron-rust" id="stat-beans" data-target="9">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-iron-silver mt-2">ROAST CALIBRATIONS</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-iron-rust" id="stat-score" data-target="96">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-iron-silver mt-2">EFFICIENCY SCORE</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-iron-rust" id="stat-roasts" data-target="5">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-iron-silver mt-2">CAST IRON DRUMS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// PRINCIPLES</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase tracking-wide">SYSTEM SPECS</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="flex flex-col items-start border-l-4 border-black pl-6">
+          <i data-lucide="dumbbell" class="w-8 h-8 text-iron-rust mb-4"></i>
+          <h3 class="font-serif text-lg font-bold mb-2 uppercase">// HIGH PRESSURE PULLS</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/80 leading-relaxed">
+            All espresso extractions are configured to high-pressure standards to maximize crema density.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l-4 border-black pl-6">
+          <i data-lucide="anvil" class="w-8 h-8 text-iron-rust mb-4"></i>
+          <h3 class="font-serif text-lg font-bold mb-2 uppercase">// OAK FIRE ROASTING</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/80 leading-relaxed">
+            Beans are roasted in cast iron drums over blazing fire logs to develop smoke and tobacco characters.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l-4 border-black pl-6">
+          <i data-lucide="hammer" class="w-8 h-8 text-iron-rust mb-4"></i>
+          <h3 class="font-serif text-lg font-bold mb-2 uppercase">// SOLID CAST BAKERY</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/80 leading-relaxed">
+            Hearty grain rolls and dark chocolate pastries baked at high heat outputs in brick chambers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coffee Recommendation Quiz -->
+  <section id="quiz" class="py-24 bg-iron-steel/20 dark:bg-iron-concrete/20 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// ENGINE ADVISOR</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase">FUEL PORTRAIT</h2>
+        <p class="text-iron-silver dark:text-iron-coal/80 text-xs mt-3">Input your operational profiles to match with custom roasts.</p>
+      </div>
+
+      <!-- Quiz Box Container -->
+      <div class="bg-iron-coal dark:bg-white border-2 border-black p-8 rounded-none shadow-2xl min-h-[350px] flex flex-col justify-between transition-all duration-500">
+        
+        <!-- Step Indicator -->
+        <div class="flex justify-between items-center text-xs tracking-wider uppercase font-semibold text-iron-silver mb-6">
+          <span id="quizStepText">Question 1 of 3</span>
+          <div class="flex gap-2">
+            <span class="w-6 h-1 bg-iron-rust transition-all" id="barStep1"></span>
+            <span class="w-6 h-1 bg-white/10 dark:bg-iron-coal/10 transition-all" id="barStep2"></span>
+            <span class="w-6 h-1 bg-white/10 dark:bg-iron-coal/10 transition-all" id="barStep3"></span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quizQuestionBody" class="my-auto">
+          <h3 class="font-serif text-xl font-bold mb-6 uppercase text-iron-rust">WHAT VISCOSITY DO YOU REQUIRE?</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button class="quiz-option text-left px-5 py-4 border border-iron-silver/20 hover:border-iron-rust rounded-none transition text-xs uppercase tracking-widest" data-val="nitro">
+              <span>Nitrogen-infused cold fluid (draft)</span>
+            </button>
+            <button class="quiz-option text-left px-5 py-4 border border-iron-silver/20 hover:border-iron-rust rounded-none transition text-xs uppercase tracking-widest" data-val="espresso">
+              <span>High-pressure hot extraction shot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center border-t border-white/10 dark:border-black/10 pt-6 mt-8">
+          <button id="quizPrevBtn" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-iron-silver hover:text-white transition disabled:opacity-30" disabled>
+            <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-1"></i> Back
+          </button>
+          <span class="text-xs text-iron-silver/50 italic">Select option to proceed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cafe Menu Section -->
+  <section id="menu" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Title & Search -->
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// CODES</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-extrabold mt-2 uppercase">IL MENU CARTE</h2>
+        </div>
+        
+        <!-- Live Search Bar -->
+        <div class="relative w-full lg:w-80">
+          <input type="text" id="menuSearch" placeholder="Search fuels..." class="w-full pl-10 pr-4 py-3 bg-iron-steel dark:bg-white border border-black focus:border-iron-rust focus:outline-none text-xs rounded-none transition uppercase tracking-wider font-semibold">
+          <i data-lucide="search" class="w-4 h-4 text-iron-rust absolute left-3.5 top-3.5"></i>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-3 border-b-2 border-black pb-6 mb-12">
+        <button class="menu-tab active px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition" data-cat="all">Show All</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-iron-silver hover:text-iron-rust" data-cat="coffee">Featured Coffee</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-iron-silver hover:text-iron-rust" data-cat="breakfast">Breakfast</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-iron-silver hover:text-iron-rust" data-cat="lunch">Lunch</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-iron-silver hover:text-iron-rust" data-cat="desserts">Desserts</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-iron-silver hover:text-iron-rust" data-cat="drinks">Drinks</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+        <!-- Coffee Items -->
+        <div class="menu-card bg-iron-steel/40 dark:bg-white border-2 border-black p-6 rounded-none shadow-sm group hover:border-iron-rust transition duration-300" data-category="coffee" data-name="charcoal double espresso">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-iron-rust text-iron-rust px-2.5 py-1 font-semibold">Cast Iron</span>
+            <button class="fav-heart-btn p-1 text-iron-silver hover:text-iron-rust transition" data-id="1">
+              <i data-lucide="check-square" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition duration-300">Charcoal Espresso</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 mb-4">Heavy double shot pulled at 10-bar pressure. Intense charcoal smokiness, zero sweetness.</p>
+          <div class="flex justify-between items-center border-t border-black pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-iron-rust">$4.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-iron-silver">Double shot</span>
+          </div>
+        </div>
+
+        <div class="menu-card bg-iron-steel/40 dark:bg-white border-2 border-black p-6 rounded-none shadow-sm group hover:border-iron-rust transition duration-300" data-category="coffee" data-name="iron cold drip nitro">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-iron-rust text-iron-rust px-2.5 py-1 font-semibold">Draught</span>
+            <button class="fav-heart-btn p-1 text-iron-silver hover:text-iron-rust transition" data-id="2">
+              <i data-lucide="check-square" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition duration-300">Iron Cold Drip Nitro</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 mb-4">Nitrogen-infused cold brew charged on draft. Velvety head, rich dark chocolate body.</p>
+          <div class="flex justify-between items-center border-t border-black pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-iron-rust">$6.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-iron-silver">Pint glass</span>
+          </div>
+        </div>
+
+        <!-- Breakfast Items -->
+        <div class="menu-card bg-iron-steel/40 dark:bg-white border-2 border-black p-6 rounded-none shadow-sm group hover:border-iron-rust transition duration-300" data-category="breakfast" data-name="stout pancake stack">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-iron-rust text-iron-rust px-2.5 py-1 font-semibold">Heavy Batter</span>
+            <button class="fav-heart-btn p-1 text-iron-silver hover:text-iron-rust transition" data-id="3">
+              <i data-lucide="check-square" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition duration-300">Stout Pancake Stack</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 mb-4">Pancake stack whisked with dark stout beer, maple glazed bacon, and butter slab.</p>
+          <div class="flex justify-between items-center border-t border-black pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-iron-rust">$13.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-iron-silver">High Calories</span>
+          </div>
+        </div>
+
+        <!-- Lunch Items -->
+        <div class="menu-card bg-iron-steel/40 dark:bg-white border-2 border-black p-6 rounded-none shadow-sm group hover:border-iron-rust transition duration-300" data-category="lunch" data-name="beef brisket rust sandwich">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-iron-rust text-iron-rust px-2.5 py-1 font-semibold">Fuel Block</span>
+            <button class="fav-heart-btn p-1 text-iron-silver hover:text-iron-rust transition" data-id="4">
+              <i data-lucide="check-square" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition duration-300">Beef Brisket Rust Sandwich</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 mb-4">12-hour smoked brisket, cheddar cheese, raw onions, and rust BBQ glaze on sourdough bread.</p>
+          <div class="flex justify-between items-center border-t border-black pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-iron-rust">$16.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-iron-silver">Hot pressed</span>
+          </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-card bg-iron-steel/40 dark:bg-white border-2 border-black p-6 rounded-none shadow-sm group hover:border-iron-rust transition duration-300" data-category="desserts" data-name="coal dust fudge cake">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-iron-rust text-iron-rust px-2.5 py-1 font-semibold">Dense</span>
+            <button class="fav-heart-btn p-1 text-iron-silver hover:text-iron-rust transition" data-id="5">
+              <i data-lucide="check-square" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition duration-300">Coal Dust Fudge Cake</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 mb-4">Double chocolate fudge cake coated in activated charcoal dusting and salted fudge sauce.</p>
+          <div class="flex justify-between items-center border-t border-black pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-iron-rust">$8.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-iron-silver">Heavy Slab</span>
+          </div>
+        </div>
+
+        <!-- Drinks -->
+        <div class="menu-card bg-iron-steel/40 dark:bg-white border-2 border-black p-6 rounded-none shadow-sm group hover:border-iron-rust transition duration-300" data-category="drinks" data-name="chicago dark stout beer">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-iron-rust text-iron-rust px-2.5 py-1 font-semibold">Local Draft</span>
+            <button class="fav-heart-btn p-1 text-iron-silver hover:text-iron-rust transition" data-id="6">
+              <i data-lucide="check-square" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition duration-300">Chicago Dark Stout</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 mb-4">A rich local stout beer with hints of roasted malts and espresso crema. Served draft.</p>
+          <div class="flex justify-between items-center border-t border-black pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-iron-rust">$7.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-iron-silver">Pint</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Image Gallery -->
+  <section class="py-24 bg-iron-steel/20 dark:bg-iron-concrete/20 border-t-2 border-black">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// ENGINE SIGHTS</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase">THE WORKSHOP IMAGES</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="galleryGrid">
+        <div class="aspect-square overflow-hidden bg-iron-coal rounded-none border-2 border-black cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Iron Press Espresso" class="w-full h-full object-cover filter grayscale contrast-150 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-iron-coal rounded-none border-2 border-black cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80" alt="Coffee beans roasting" class="w-full h-full object-cover filter grayscale contrast-150 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-iron-coal rounded-none border-2 border-black cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Barista station gears" class="w-full h-full object-cover filter grayscale contrast-150 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-iron-coal rounded-none border-2 border-black cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=600&q=80" alt="Cast iron roaster setup" class="w-full h-full object-cover filter grayscale contrast-150 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/98 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-6">
+    <button id="closeLightbox" class="absolute top-6 right-6 text-white hover:text-iron-rust transition"><i data-lucide="x" class="w-8 h-8"></i></button>
+    <img id="lightboxImg" src="" alt="Zoomed view" class="max-w-full max-h-[85vh] object-contain border-4 border-black shadow-2xl">
+  </div>
+
+  <!-- Reviews / Testimonials Carousel -->
+  <section class="py-24 md:py-32 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// ENGINE FEEDBACK</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase">OPERATIONAL REVIEWS</h2>
+      </div>
+
+      <!-- Testimonial Slider -->
+      <div class="relative">
+        <div class="flex transition-transform duration-500 ease-in-out" id="carouselTrack" style="transform: translateX(0%);">
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-lg md:text-xl italic leading-relaxed text-iron-rust uppercase tracking-wider">
+              "THE NITRO DRAUGHT IS EXTREMELY THICK. THE CAST IRON ROAST LACKS BITTER ACIDITY AND PACKS MAXIMUM FLAVOR TO FUEL SESSIONS."
+            </p>
+            <h4 class="font-bold text-xs uppercase tracking-widest mt-6">Jack Mercer</h4>
+            <p class="text-[10px] text-iron-silver uppercase mt-1">Chicago Industrial Gazette</p>
+          </div>
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-lg md:text-xl italic leading-relaxed text-iron-rust uppercase tracking-wider">
+              "RAW INTERIOR, HEAVY MACHINERY ACCENTS. AN EXCELLENT ENVIRONMENT TO GRAB SOLID FUEL SANDWICHES AND CONCENTRATE ON SYSTEMS."
+            </p>
+            <h4 class="font-bold text-xs uppercase tracking-widest mt-6">Sandra Vance</h4>
+            <p class="text-[10px] text-iron-silver uppercase mt-1">Lead Systems Engineer</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center gap-4 mt-12">
+          <button id="prevReviewBtn" class="p-2 border-2 border-iron-silver/30 hover:border-iron-rust rounded-none transition text-iron-rust"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button id="nextReviewBtn" class="p-2 border-2 border-iron-silver/30 hover:border-iron-rust rounded-none transition text-iron-rust"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Calendar & FAQ -->
+  <section id="events" class="py-24 bg-iron-steel/20 dark:bg-iron-concrete/20 scroll-mt-20 border-t-2 border-black">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Event Calendar (Left) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// OPERATIONS</span>
+        <h2 class="font-serif text-3xl font-bold mt-2 mb-8 uppercase tracking-wider">WEEKLY SCHEDULES</h2>
+        
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-6 pb-6 border-b border-black">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-extrabold text-iron-rust">14</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-iron-silver">Oct</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-bold text-base uppercase text-iron-rust">System Calibrations: Roastery Tours</h4>
+              <p class="text-xs text-iron-silver dark:text-iron-coal/70 mt-1">Go behind the cast iron roasters. Calibrate temperature profiles with lead roast operator Vance.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-iron-rust/10 text-iron-rust px-2 py-0.5 mt-2 inline-block">18:00 - 20:00 • $40 TICKETS</span>
+            </div>
+          </div>
+
+          <div class="flex gap-6 pb-6 border-b border-black">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-extrabold text-iron-rust">28</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-iron-silver">Oct</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-bold text-base uppercase text-iron-rust">Heavy Metal Session: Live Stout & Guitars</h4>
+              <p class="text-xs text-iron-silver dark:text-iron-coal/70 mt-1">Live instrumental rock and heavy metal guitars, wood-fired barbecue, and nitro draft options.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-iron-rust/10 text-iron-rust px-2 py-0.5 mt-2 inline-block">20:00 - Late • FREE ADMISSION</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion (Right) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// SPECIFICATIONS</span>
+        <h2 class="font-serif text-3xl font-bold mt-2 mb-8 uppercase tracking-wider">FAQ SYSTEMS</h2>
+        
+        <div class="flex flex-col gap-4">
+          <div class="border-b border-black pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-bold text-xs uppercase tracking-wider text-iron-rust">
+              <span>What is a cast-iron roast?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-iron-rust transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-iron-silver dark:text-iron-coal/75 mt-2 leading-relaxed">
+                Roasting in high-grade cast-iron drums holds extreme heat consistency across large bean batches. This limits sour acidity and produces rich smoky notes.
+              </p>
+            </div>
+          </div>
+          <div class="border-b border-black pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-bold text-xs uppercase tracking-wider text-iron-rust">
+              <span>Do you provide high-speed connections?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-iron-rust transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-iron-silver dark:text-iron-coal/75 mt-2 leading-relaxed">
+                Yes. All stations are equipped with premium high-speed fiber lines and charging ports for developers and system builders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal/Blog Section -->
+  <section id="blog" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust">// OPERATIONS JOURNAL</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase tracking-wide">ROASTERY SYSTEM DIARIES</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="bg-iron-steel/20 dark:bg-white border-2 border-black rounded-none overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-iron-steel p-1">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="Cupping specialty roasts" class="w-full h-full object-cover filter grayscale group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-iron-rust">Roasts • 6 Min Read</span>
+            <h3 class="font-serif text-sm font-bold uppercase tracking-wider mt-2 text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition"><a href="#">Cast Iron Temperature Curations</a></h3>
+            <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2">How copper/cast-iron drums hold heat inputs across batch cycles.</p>
+          </div>
+        </article>
+        <article class="bg-iron-steel/20 dark:bg-white border-2 border-black rounded-none overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-iron-steel p-1">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80" alt="Welding coffee filters" class="w-full h-full object-cover filter grayscale group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-iron-rust">Builds • 8 Min Read</span>
+            <h3 class="font-serif text-sm font-bold uppercase tracking-wider mt-2 text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition"><a href="#">Recovering The La Salle Workshop</a></h3>
+            <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 font-light">The restoration project of the 1920 metal workshop frames.</p>
+          </div>
+        </article>
+        <article class="bg-iron-steel/20 dark:bg-white border-2 border-black rounded-none overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-iron-steel p-1">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=500&q=80" alt="Espresso machine components" class="w-full h-full object-cover filter grayscale group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-iron-rust">Engines • 4 Min Read</span>
+            <h3 class="font-serif text-sm font-bold uppercase tracking-wider mt-2 text-iron-rust group-hover:text-white dark:group-hover:text-iron-coal transition"><a href="#">Espresso Extraction Pressures</a></h3>
+            <p class="text-xs text-iron-silver dark:text-iron-coal/70 leading-relaxed mt-2 font-light">Analyzing why 10-bar extraction profiles build thick crema density.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="reservation" class="py-24 bg-iron-steel/20 dark:bg-iron-concrete/20 border-t-2 border-black scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Copy -->
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust mb-4">// BOOKINGS</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-extrabold mb-6 uppercase tracking-wider">RESERVE SYSTEM STATION</h2>
+        <p class="text-iron-silver dark:text-iron-coal/80 leading-relaxed text-xs mb-6">
+          Book dedicated system stations or workshop tables. High-speed fiber lines and raw steel table configurations. Walk-ins available at the main espresso bar.
+        </p>
+        
+        <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-iron-rust">
+          <span>HIGH-SPEED FIBER</span>
+          <span>•</span>
+          <span>10-BAR POWER STATIONS</span>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="lg:col-span-7 bg-iron-coal dark:bg-white p-8 border-4 border-black rounded-none shadow-2xl relative">
+        <div id="bookingSuccess" class="absolute inset-0 bg-iron-coal dark:bg-white z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-16 h-16 border-2 border-iron-rust flex items-center justify-center text-iron-rust mb-6 animate-bounce">
+            <i data-lucide="check"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold uppercase text-iron-rust mb-2">STATION SECURED</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/70 text-center max-w-sm leading-relaxed mb-6">Your operations session is booked. Confirmation data dispatched to your email.</p>
+          <button id="bookingResetBtn" class="px-6 py-2.5 bg-iron-rust text-white text-xs font-semibold uppercase tracking-wider transition rounded-none">SECURE ANOTHER STATION</button>
+        </div>
+
+        <form id="reservationForm" class="flex flex-col gap-6" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="resName" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Operator Name</label>
+              <input type="text" id="resName" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resEmail" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Data Email</label>
+              <input type="email" id="resEmail" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex flex-col">
+              <label for="resDate" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Operation Date</label>
+              <input type="date" id="resDate" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Date is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resTime" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Session Slot</label>
+              <select id="resTime" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+                <option value="">Select...</option>
+                <option value="08:00">08:00 AM (SHIFT 1)</option>
+                <option value="12:00">12:00 PM (SHIFT 2)</option>
+                <option value="16:00">04:00 PM (SHIFT 3)</option>
+              </select>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Select slot</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resGuests" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Crew Size</label>
+              <select id="resGuests" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+                <option value="">Select...</option>
+                <option value="1">1 Builder</option>
+                <option value="2">2 Builders</option>
+                <option value="4">4 Builders</option>
+                <option value="6">Workshop (5+)</option>
+              </select>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Select crew count</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-iron-rust hover:bg-iron-rustDark text-white transition text-xs font-bold uppercase tracking-wider rounded-none">
+            Lock Session station
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty Program & Gift Card Section -->
+  <section class="py-24 bg-black dark:bg-iron-concrete border-t-2 border-black">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Loyalty Program -->
+      <div class="p-8 border border-black bg-iron-steel/20 rounded-none flex flex-col justify-between">
+        <div>
+          <i data-lucide="shield" class="w-8 h-8 text-iron-rust mb-4"></i>
+          <h3 class="font-serif text-lg font-bold text-iron-rust uppercase tracking-wider mb-2">SYSTEM VISITS CLUB</h3>
+          <p class="text-xs text-iron-silver leading-relaxed mb-6">Gain stamps for every draft cold brew or double espresso pull. 8 visit stamps yields a free high-octane fuels slab.</p>
+        </div>
+        
+        <div class="bg-black p-5 border border-iron-rust/40 rounded-none flex justify-between items-center">
+          <div class="flex gap-2" id="loyaltyStamps">
+            <span class="w-6 h-6 rounded-none border border-iron-rust flex items-center justify-center text-[10px] bg-iron-rust text-white font-bold">1</span>
+            <span class="w-6 h-6 rounded-none border border-iron-rust flex items-center justify-center text-[10px] bg-iron-rust text-white font-bold">2</span>
+            <span class="w-6 h-6 rounded-none border border-iron-rust/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-iron-rust/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-iron-rust/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-iron-rust/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-iron-rust/30 flex items-center justify-center text-[10px]"><i data-lucide="settings" class="w-3 h-3 text-iron-rust"></i></span>
+          </div>
+          <button id="addStampBtn" class="px-4 py-2 border border-iron-rust text-[9px] uppercase font-bold tracking-widest text-iron-rust hover:text-white transition">Verify Visit</button>
+        </div>
+      </div>
+
+      <!-- Gift Cards -->
+      <div class="p-8 border border-black bg-iron-steel/20 rounded-none flex flex-col justify-between">
+        <div>
+          <i data-lucide="credit-card" class="w-8 h-8 text-iron-rust mb-4"></i>
+          <h3 class="font-serif text-lg font-bold text-iron-rust uppercase tracking-wider mb-2">FUEL CODES</h3>
+          <p class="text-xs text-iron-silver leading-relaxed mb-6">Send high-octane fuel gift card codes to builders and developers for online roastery products.</p>
+        </div>
+        
+        <div class="flex gap-3">
+          <button class="gift-val-btn px-4 py-2 bg-black border border-iron-rust text-[10px] font-mono text-iron-rust font-bold">$25</button>
+          <button class="gift-val-btn px-4 py-2 bg-black border border-black text-[10px] font-mono text-iron-silver">$50</button>
+          <button class="gift-val-btn px-4 py-2 bg-black border border-black text-[10px] font-mono text-iron-silver">$100</button>
+          <button id="buyGiftBtn" class="ml-auto px-5 py-2 bg-iron-rust text-white text-[9px] uppercase font-bold tracking-widest transition rounded-none hover:bg-iron-rustDark">Purchase</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers -->
+  <section id="careers" class="py-24 bg-iron-steel/20 dark:bg-iron-concrete/20 border-t-2 border-black scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust mb-4">// JOIN TEAM</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold uppercase tracking-wider mb-6">ROAST OPERATORS REQUIRED</h2>
+        <p class="text-iron-silver dark:text-iron-coal/80 leading-relaxed text-xs mb-6">
+          We seek certified cast-iron roast operators and high-pressure barista technicians. Systems-oriented minds preferred.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="p-6 bg-black dark:bg-white border border-black rounded-none flex justify-between items-center group hover:border-iron-rust transition duration-300">
+          <div>
+            <h4 class="font-serif font-bold text-base text-iron-rust uppercase tracking-wider">Cast Iron Roast Operator</h4>
+            <p class="text-xs text-iron-silver dark:text-iron-coal/60 mt-1">Chicago • Full-Time</p>
+          </div>
+          <a href="#contact" class="px-4 py-2 border border-black group-hover:border-iron-rust text-[10px] uppercase font-bold tracking-widest text-iron-rust hover:text-white transition">Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Concierge -->
+  <section id="contact" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Info and Map -->
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-iron-rust mb-4">// CONCIERGE</span>
+          <h2 class="font-serif text-3xl font-bold uppercase tracking-wide mb-6">SYSTEM CONTACTS</h2>
+          
+          <div class="flex flex-col gap-4 text-xs mb-8 text-iron-silver dark:text-iron-coal/80">
+            <p class="flex items-start gap-3"><i data-lucide="map-pin" class="text-iron-rust shrink-0 mt-0.5 w-4 h-4"></i> 300 N La Salle St, Chicago, IL 60654</p>
+            <p class="flex items-start gap-3"><i data-lucide="phone" class="text-iron-rust shrink-0 mt-0.5 w-4 h-4"></i> +1 312 555 0144</p>
+            <p class="flex items-start gap-3"><i data-lucide="mail" class="text-iron-rust shrink-0 mt-0.5 w-4 h-4"></i> control@ironroast.com</p>
+            <p class="flex items-start gap-3"><i data-lucide="clock" class="text-iron-rust shrink-0 mt-0.5 w-4 h-4"></i> Operational hours: 06:00 - 20:00 Daily</p>
+          </div>
+        </div>
+
+        <!-- Google Maps Styled Visualizer -->
+        <div class="w-full aspect-[16/10] bg-iron-steel dark:bg-iron-concrete border-2 border-black rounded-none flex items-center justify-center relative overflow-hidden group shadow-2xl p-2">
+          <div class="absolute inset-0 bg-[radial-gradient(#D46A37_1px,transparent_1px)] [background-size:20px_20px] opacity-25"></div>
+          
+          <svg class="absolute inset-0 w-full h-full stroke-iron-rust/15" viewBox="0 0 200 100" fill="none">
+            <path d="M-10,30 L210,30" stroke-width="2" />
+            <path d="M-10,70 L210,70" stroke-width="2" />
+            <path d="M50,-10 L50,110" stroke-width="2" />
+          </svg>
+
+          <!-- Pin -->
+          <div class="relative z-10 flex flex-col items-center group-hover:scale-105 transition duration-300">
+            <div class="w-8 h-8 bg-iron-rust text-white rounded-none flex items-center justify-center shadow-lg border border-black"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+            <span class="text-[9px] uppercase tracking-widest font-bold bg-black text-iron-rust px-2.5 py-0.5 rounded-none shadow mt-2 border border-black">IRON ROAST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Message Form -->
+      <div class="lg:col-span-7 bg-black dark:bg-white p-8 border-4 border-black rounded-none shadow-2xl relative flex flex-col justify-between">
+        
+        <div id="contactSuccess" class="absolute inset-0 bg-black dark:bg-white z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-12 h-12 border-2 border-iron-rust text-iron-rust flex items-center justify-center mb-4"><i data-lucide="send" class="w-5 h-5"></i></div>
+          <h3 class="font-serif text-xl font-bold text-iron-rust uppercase tracking-wider mb-2">DATA TRANSMITTED</h3>
+          <p class="text-xs text-iron-silver dark:text-iron-coal/80 text-center max-w-xs leading-relaxed font-light">System log updated. Operations squad will contact you.</p>
+        </div>
+
+        <form id="contactForm" class="flex flex-col gap-6" novalidate>
+          <h3 class="font-serif text-xl font-bold text-iron-rust border-b-2 border-black pb-4 mb-2 uppercase tracking-widest">SYSTEM INQUIRY</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="contactName" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Operator Name</label>
+              <input type="text" id="contactName" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="contactEmail" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Data Email</label>
+              <input type="email" id="contactEmail" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="contactMsg" class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-2">Inquiry Details</label>
+            <textarea id="contactMsg" rows="5" class="border border-black bg-iron-steel/50 dark:bg-iron-concrete focus:border-iron-rust focus:outline-none p-3 text-xs rounded-none transition resize-none" required></textarea>
+            <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Message detail is required</span>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-iron-rust text-white hover:bg-iron-rustDark transition text-xs font-bold uppercase tracking-wider rounded-none">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-iron-silver py-16 border-t-4 border-black">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
+      <div>
+        <h4 class="font-serif text-base tracking-widest text-iron-rust mb-4 uppercase">IRON ROAST</h4>
+        <p class="text-xs leading-relaxed max-w-xs font-light">
+          An industrial-themed cafe and roastery in Chicago. Pulling high-pressure espressos, cast-iron roasts, and wood-oven bakes.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-4">NAVIGATE</h5>
+        <div class="flex flex-col gap-2.5 text-xs text-iron-silver">
+          <a href="#about" class="hover:text-white transition">// STORY</a>
+          <a href="#menu" class="hover:text-white transition">// MENU</a>
+          <a href="#quiz" class="hover:text-white transition">// ROAST QUIZ</a>
+          <a href="#events" class="hover:text-white transition">// CALENDAR</a>
+          <a href="#careers" class="hover:text-white transition">// JOIN TEAM</a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="md:col-span-2">
+        <h5 class="text-[9px] uppercase tracking-widest font-bold text-iron-rust mb-4">SYSTEM DISPATCH</h5>
+        <p class="text-xs leading-relaxed mb-4 max-w-sm font-light">Subscribe to receive technical logs, cast-iron roasting metrics, and early access code drops.</p>
+        
+        <form id="newsletterForm" class="flex max-w-sm" novalidate>
+          <input type="email" id="newsEmail" placeholder="OPERATOR EMAIL" class="w-full bg-iron-steel border border-black focus:border-iron-rust focus:outline-none px-4 text-xs text-iron-rust uppercase tracking-widest font-bold rounded-none">
+          <button type="submit" class="px-6 py-3 bg-iron-rust text-white hover:bg-iron-rustDark text-[9px] uppercase font-bold tracking-widest rounded-none transition shrink-0">Register</button>
+        </form>
+        <span id="newsSuccess" class="text-[9px] text-iron-rust mt-2 inline-block opacity-0 transition-opacity uppercase font-semibold">Registered. dispatch line connected.</span>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] uppercase tracking-widest font-semibold text-iron-silver/50">
+      <p>© 2026 Iron Roast. All Rights Reserved. Systems calibrated daily.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-iron-rust transition">@ironroast.chicago</a>
+        <a href="#" class="hover:text-iron-rust transition">/ironroast.chicago</a>
+        <a href="#" class="hover:text-iron-rust transition">LOGS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Utility Controls -->
+  <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-3">
+    <!-- Back To Top Button -->
+    <button id="backToTop" class="w-10 h-10 bg-iron-rust text-white rounded-none flex items-center justify-center shadow-lg transform translate-y-20 scale-0 opacity-0 transition-all duration-300 border-2 border-black" title="Back To Top">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/13125550144" target="_blank" class="w-12 h-12 bg-black text-iron-rust border-2 border-iron-rust rounded-none flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Chat on WhatsApp">
+      <i data-lucide="message-square" class="w-5 h-5"></i>
+    </a>
+    <!-- Floating Call -->
+    <a href="tel:+13125550144" class="w-12 h-12 bg-iron-rust text-white rounded-none flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Control Desk">
+      <i data-lucide="phone" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="app.js"></script>
+</body>
+</html>

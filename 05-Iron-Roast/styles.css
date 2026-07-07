@@ -1,0 +1,62 @@
+/* Custom Styles for Iron Roast */
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #15171A;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D46A37;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AA5228;
+}
+
+/* Active Menu Tab State */
+.menu-tab.active {
+  border-bottom: 2px solid #D46A37;
+  color: #D46A37 !important;
+}
+.dark .menu-tab.active {
+  color: #AA5228 !important;
+  border-bottom: 2px solid #AA5228;
+}
+
+/* Quiz Options Selected State */
+.quiz-option.selected {
+  border-color: #D46A37;
+  background-color: rgba(212, 106, 55, 0.08);
+}
+.quiz-option.selected span {
+  color: #D46A37;
+}
+
+/* Form validation styling */
+input:invalid.touched, select:invalid.touched, textarea:invalid.touched {
+  border-color: #ef4444;
+}
+input:invalid.touched + .error-msg, select:invalid.touched + .error-msg, textarea:invalid.touched + .error-msg {
+  opacity: 1;
+}
+
+/* Fade In Animations */
+.hero-text-reveal {
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
